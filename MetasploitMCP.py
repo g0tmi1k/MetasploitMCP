@@ -689,10 +689,18 @@ async def _execute_module_console(
                     return {"status": "error", "message": error_msg, "module": full_module_path}
                 await asyncio.sleep(0.1) # Small delay between setup commands
 
+            #if args.debug:
+            #    logger.debug("Getting module options.")
+            #    setup_output = await run_command_safely(console, 'show options', execution_timeout=DEFAULT_CONSOLE_READ_TIMEOUT)  # `show advance` for even more!
+
             # Execute the final command (exploit, run, check)
             logger.info(f"Running final console command: {command}")
             module_output = await run_command_safely(console, command, execution_timeout=timeout)
             #logger.debug(f"Synchronous execution output (length: {len(module_output)}){':\n' if module_output else ''}{module_output[:500]}{'...' if len(module_output) > 500 else ''}")
+
+            #if args.debug and run_as_job:
+            #    logger.debug("Getting sessions")
+            #    setup_output = await run_command_safely(console, 'sessions -l', execution_timeout=DEFAULT_CONSOLE_READ_TIMEOUT)
 
             # --- Parse Console Output ---
             session_id = None
