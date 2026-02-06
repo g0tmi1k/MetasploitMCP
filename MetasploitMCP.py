@@ -250,7 +250,10 @@ async def run_command_safely(console: MsfConsole, cmd: str, execution_timeout: O
 
             # Check overall timeout first
             if (current_time - start_time) > read_timeout:
-                 logger.warning(f"Overall timeout ({read_timeout}s) reached for console command '{cmd}'.")
+                if cmd.strip().startswith(("run", "exploit", "check")):
+                    logger.warning(f"Reached {read_timeout}s timeout for console command '{cmd}'.")
+                #else:
+                #    logger.debug(f"Finished console command '{cmd}'.")
                  break
 
             # Read available data
