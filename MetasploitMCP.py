@@ -683,7 +683,11 @@ async def _execute_module_console(
             for cmd in setup_commands:
                 setup_output = await run_command_safely(console, cmd, execution_timeout=DEFAULT_CONSOLE_READ_TIMEOUT)
                 # Basic error check in setup output
-                if any(err in setup_output for err in ["[-] Error setting", "Invalid option", "Unknown module", "Failed to load"]):
+                # Examples:
+                #   [-] Failed to load module: exploit/foo/bar
+                #   [!] Unknown datastore option: LHOST. Did you mean RHOST?
+                #   [-] The value specified for PAYLOAD is not valid.
+                if any(err in setup_output for err in ["[-] Error setting", "Invalid option", "Unknown module", "Failed to load", "Unknown datastore option", "Did you mean", "The value specified for", "is not valid"]):
                     error_msg = f"Error during setup command '{cmd}': {setup_output}"
                     logger.error(error_msg)
                     return {"status": "error", "message": error_msg, "module": full_module_path}
