@@ -289,7 +289,15 @@ async def run_command_safely(console: MsfConsole, cmd: str, execution_timeout: O
 
         # Decode the final buffer
         final_output = output_buffer.decode('utf-8', errors='replace').strip()
-        logger.debug(f"Final output for '{cmd}' (length {len(final_output)}):\n{final_output[:500]}{'...' if len(final_output) > 500 else ''}")
+        message = f"Final output for '{cmd}' (length {len(final_output)})"
+        if final_output:
+            message += ":\n"
+            if args.debug:
+                message += final_output
+            else:
+                message += final_output[:500]
+                message += '...' if len(final_output) > 500 else ''
+        logger.debug(message)
         return final_output
 
     except Exception as e:
@@ -698,6 +706,8 @@ async def _execute_module_console(
                      logger.info(f"Detected session {session_id} opened in console output.")
                  except (ValueError, IndexError):
                      logger.warning("Found session opened pattern, but failed to parse ID.")
+            else:
+                logger.debug("No session detected.")
 
             status = "success"
             message = f"{module_type.capitalize()} module {full_module_path} completed via console ({command})."
@@ -714,6 +724,7 @@ async def _execute_module_console(
                  message = f"{module_type.capitalize()} module {full_module_path} execution via console appears to have failed. Check output."
                  logger.error(f"Failure detected in console output for {full_module_path}.")
 
+            logger.debug(f"Status: {status}   Message: {message}")
 
             return {
                  "status": status,
