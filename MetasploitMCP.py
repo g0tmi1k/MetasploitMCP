@@ -47,11 +47,11 @@ logger.debug(f"LOG_LEVEL       : {LOG_LEVEL}")
 session_shell_type: Dict[str, str] = {}
 
 # Timeouts and Polling Intervals (in seconds)
-DEFAULT_CONSOLE_READ_TIMEOUT = 15  # Default for quick console commands
-LONG_CONSOLE_READ_TIMEOUT = 60   # For commands like run/exploit/check
-SESSION_COMMAND_TIMEOUT = 60     # Default for commands within sessions
-SESSION_READ_INACTIVITY_TIMEOUT = 10 # Timeout if no data from session
-EXPLOIT_SESSION_POLL_TIMEOUT = 60 # Max time to wait for session after exploit job
+DEFAULT_CONSOLE_READ_TIMEOUT = 1  # Default for quick console commands
+LONG_CONSOLE_READ_TIMEOUT = 180   # For commands like run/exploit/check
+SESSION_COMMAND_TIMEOUT = 61     # Default for commands within sessions
+SESSION_READ_INACTIVITY_TIMEOUT = 61 # Timeout if no data from session
+EXPLOIT_SESSION_POLL_TIMEOUT = 61 # Max time to wait for session after exploit job
 EXPLOIT_SESSION_POLL_INTERVAL = 2  # How often to check for session
 RPC_CALL_TIMEOUT = 30  # Default timeout for RPC calls like listing modules
 
