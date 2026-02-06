@@ -33,7 +33,7 @@ PAYLOAD_SAVE_DIR = os.getenv('PAYLOAD_SAVE_DIR', str(pathlib.Path.home() / "payl
 LOG_LEVEL = os.getenv('LOG_LEVEL', 'info')
 
 logging.basicConfig(
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    format='%(asctime)s - %(name)s - %(levelname)-5s - %(message)s',
 )
 logger = logging.getLogger("metasploit_mcp_server")
 logger.setLevel(LOG_LEVEL.upper())
