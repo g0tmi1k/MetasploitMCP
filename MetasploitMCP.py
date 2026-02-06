@@ -692,7 +692,7 @@ async def _execute_module_console(
             # Execute the final command (exploit, run, check)
             logger.info(f"Running final console command: {command}")
             module_output = await run_command_safely(console, command, execution_timeout=timeout)
-            logger.debug(f"Synchronous execution output length: {len(module_output)}")
+            #logger.debug(f"Synchronous execution output (length: {len(module_output)}){':\n' if module_output else ''}{module_output[:500]}{'...' if len(module_output) > 500 else ''}")
 
             # --- Parse Console Output ---
             session_id = None
