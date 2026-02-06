@@ -233,14 +233,14 @@ async def run_command_safely(console: MsfConsole, cmd: str, execution_timeout: O
         raise TypeError("Unsupported console object type for command execution.")
 
     try:
-        logger.debug(f"Running console command: {cmd}")
-        await asyncio.to_thread(lambda: console.write(cmd + '\n'))
+        # Determine read timeout - use inactivity timeout as fallback
+        read_timeout = execution_timeout or (CONSOLE_ACTION_TIMEOUT if cmd.strip().startswith(("run", "exploit", "check")) else CONSOLE_SETTINGS_TIMEOUT)
+
+        logger.debug(f"Waiting {read_timeout} seconds to run console command: {cmd}")
+        await asyncio.to_thread(lambda: console.write(cmd + '\n'))   # console.run_single_command(cmd)
 
         output_buffer = b"" # Read as bytes to handle potential encoding issues and prompt matching
         start_time = asyncio.get_event_loop().time()
-
-        # Determine read timeout - use inactivity timeout as fallback
-        read_timeout = execution_timeout or (LONG_CONSOLE_READ_TIMEOUT if cmd.strip().startswith(("run", "exploit", "check")) else DEFAULT_CONSOLE_READ_TIMEOUT)
         check_interval = 0.1 # Seconds between reads
         last_data_time = start_time
 
