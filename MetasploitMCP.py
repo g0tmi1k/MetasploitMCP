@@ -282,6 +282,11 @@ async def run_command_safely(console: MsfConsole, cmd: str, execution_timeout: O
                      logger.debug(f"Detected MSF prompt at end of buffer for '{cmd}'. Command likely complete.")
                      break
 
+                # Check output is finished
+                if b"[*] Auxiliary module execution completed" in output_buffer:
+                    logger.debug(f"Detected MSF output saying 'module execution completed' for '{cmd}'. Command likely complete.")
+                    break
+
             # Fallback Completion Check: Inactivity timeout
             elif (current_time - last_data_time) > SESSION_READ_INACTIVITY_TIMEOUT: # Use a shorter inactivity timeout here
                 logger.debug(f"Console inactivity timeout ({SESSION_READ_INACTIVITY_TIMEOUT}s) reached for command '{cmd}'. Assuming complete.")
